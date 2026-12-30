@@ -1,0 +1,448 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Verification | CTechGrowth Solutions</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #eaf3ff, #f7faff);
+    color: #183153;
+    min-height: 100vh;
+}
+
+header {
+    background: #fff;
+    padding: 20px 8%;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 800;
+    color: #1455a4;
+}
+    .logo a {
+        text-decoration:none;
+        letter-spacing:3px;
+    }
+
+.logo span {
+    color: #00a6a6;
+}
+
+.header-label {
+    font-size: 13px;
+    color: #60748b;
+}
+
+.container {
+    max-width: 1050px;
+    margin: 65px auto;
+    padding: 0 20px;
+}
+
+.title {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.title .badge {
+    display: inline-block;
+    padding: 8px 16px;
+    background: #e0f0ff;
+    border-radius: 30px;
+    color: #1258ac;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.title h1 {
+    font-size: 36px;
+    margin-bottom: 12px;
+}
+
+.title p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 45px rgba(20,70,130,.10);
+}
+
+.left {
+    background: linear-gradient(145deg, #104a9b, #082c65);
+    color: white;
+    padding: 45px 38px;
+}
+
+.icon {
+    font-size: 44px;
+    margin-bottom: 25px;
+}
+
+.left h2 {
+    font-size: 26px;
+    margin-bottom: 16px;
+}
+
+.left p {
+    color: #d3e5ff;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.features {
+    margin-top: 32px;
+}
+
+.feature {
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    font-size: 14px;
+}
+
+.check {
+    background: rgba(255,255,255,.15);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.right {
+    padding: 45px 38px;
+}
+
+.right h2 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 30px;
+    line-height: 1.6;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #d7e2f0;
+    border-radius: 10px;
+    font-size: 15px;
+    outline: none;
+    transition: .3s;
+}
+
+input:focus {
+    border-color: #1766c2;
+    box-shadow: 0 0 0 3px #e1efff;
+}
+
+button {
+    width: 100%;
+    margin-top: 20px;
+    background: #1766c2;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    background: #104d9b;
+}
+
+button:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+
+.result {
+    margin-top: 25px;
+    padding: 20px;
+    border-radius: 12px;
+    display: none;
+    line-height: 1.7;
+}
+
+.success {
+    background: #e9f9ef;
+    border: 1px solid #b4e6c5;
+    color: #176c39;
+}
+
+.error {
+    background: #fff0f0;
+    border: 1px solid #ffc7c7;
+    color: #a52222;
+}
+
+.info {
+    background: #eef5ff;
+    border: 1px solid #c5ddff;
+    color: #23528b;
+}
+
+.pdf-link {
+    display: inline-block;
+    margin-top: 12px;
+    background: #198754;
+    padding: 10px 20px;
+    border-radius: 8px;
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.note {
+    font-size: 12px;
+    color: #8390a3;
+    margin-top: 18px;
+    line-height: 1.7;
+}
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #718096;
+    font-size: 13px;
+}
+
+@media(max-width: 750px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .header-label {
+        display: none;
+    }
+
+    .container {
+        margin: 35px auto;
+    }
+
+    .title h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        grid-template-columns: 1fr;
+    }
+
+    .left, .right {
+        padding: 32px 25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo"> <h2><a  href="index.html"> CTechGrowth <span>Solutions</span> </a> </h2></div>
+    <div class="header-label">Official Document Verification Portal</div>
+</header>
+
+<main class="container">
+
+    <div class="title">
+        <div class="badge">Secure Document Verification</div>
+        <h1>Verify Your Document</h1>
+        <p>
+            Verify certificates, internship completion letters and
+            other documents issued by CTechGrowth Solutions.
+        </p>
+    </div>
+
+    <div class="card">
+
+        <div class="left">
+            <div class="icon">▣</div>
+
+            <h2>Trusted Verification</h2>
+
+            <p>
+                Our document verification portal helps you check
+                the availability of certificates and official
+                training documents issued by CTechGrowth Solutions.
+            </p>
+
+            <div class="features">
+                <div class="feature">
+                    <span class="check">✓</span>
+                    Certificate Verification
+                </div>
+
+                <div class="feature">
+                    <span class="check">✓</span>
+                    Internship Letter Verification
+                </div>
+
+                <div class="feature">
+                    <span class="check">✓</span>
+                    Training Completion Documents
+                </div>
+
+                <div class="feature">
+                    <span class="check">✓</span>
+                    Online PDF Document Access
+                </div>
+            </div>
+        </div>
+
+        <div class="right">
+            <h2>Document Verification</h2>
+
+            <p class="subtitle">
+                Enter the Document ID printed on your certificate
+                or internship letter.
+            </p>
+
+            <form id="verifyForm">
+                <label for="documentId">Document / Certificate ID</label>
+
+                <input
+                    type="text"
+                    id="documentId"
+                    placeholder="Enter Document ID"
+                    autocomplete="off"
+                    maxlength="60"
+                    required
+                >
+
+                <button type="submit" id="verifyBtn">
+                    Verify Document
+                </button>
+            </form>
+
+            <div id="result" class="result" role="status" aria-live="polite"></div>
+
+            <p class="note">
+                Note: Enter the exact Document ID provided by
+                CTechGrowth Solutions. Verification is subject
+                to availability of the corresponding PDF.
+            </p>
+        </div>
+
+    </div>
+
+</main>
+
+<footer>
+    © CTechGrowth Solutions | Document Verification Portal<br>
+    Karanja Lad, Maharashtra
+</footer>
+
+<script>
+const form = document.getElementById("verifyForm");
+const result = document.getElementById("result");
+const button = document.getElementById("verifyBtn");
+
+    function showResult(message, type) {
+        result.className = "result " + type;
+        result.style.display = "block";
+        result.textContent = message;
+    }
+
+    form.addEventListener("submit", async function(e) {
+        e.preventDefault();
+
+        const id = document.getElementById("documentId").value.trim();
+
+        if (!/^[a-zA-Z0-9_-]+$/.test(id)) {
+            showResult("Please enter a valid Document ID.", "error");
+            return;
+        }
+
+        const pdfPath = "Certificates/" + encodeURIComponent(id) + ".pdf";
+
+        button.disabled = true;
+        button.textContent = "Checking...";
+        showResult("Checking document availability...", "info");
+
+        try {
+            const response = await fetch(pdfPath, {
+                method: "HEAD",
+                cache: "no-store"
+            });
+
+            if (response.ok) {
+                showResult("Document PDF is available.", "success");
+
+                const link = document.createElement("a");
+                link.href = pdfPath;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                link.className = "pdf-link";
+                link.textContent = "View Document PDF";
+
+                result.appendChild(document.createElement("br"));
+                result.appendChild(link);
+
+            } else if (response.status === 404) {
+                showResult(
+                    "Document not found. Please check your Document ID.",
+                    "error"
+                );
+            } else {
+                showResult(
+                    "Unable to verify document. Server returned status " +
+                    response.status + ".",
+                    "error"
+                );
+            }
+        } catch (error) {
+            showResult(
+                "Unable to connect to the document server. Please try again later.",
+                "error"
+            );
+        } finally {
+            button.disabled = false;
+            button.textContent = "Verify Document";
+        }
+    });
+</script>
+
+</body>
+</html>
